@@ -1,0 +1,14 @@
+folder,layer,principal,permission,effect
+HoSoVuViec,Share,Authenticated Users,Full Control,Allow
+HoSoVuViec,NTFS,Administrators,Full Control,Allow
+HoSoVuViec,NTFS,BUILTIN\Users,Read_Write,Allow
+HoSoVuViec,NTFS,DL_HoSoVuViec_Modify,Modify,Allow
+HoSoVuViec,NTFS,DL_HoSoVuViec_ReadWrite,Read_Write,Allow
+HanhChinh,Share,Authenticated Users,Full Control,Allow
+HanhChinh,NTFS,Administrators,Full Control,Allow
+HanhChinh,NTFS,BUILTIN\Users,Read_Write,Allow
+HanhChinh,NTFS,DL_HanhChinh_Modify,Modify,Allow
+TaiLieuChung,Share,Authenticated Users,Change,Allow
+TaiLieuChung,NTFS,Administrators,Full Control,Allow
+TaiLieuChung,NTFS,DL_TaiLieuChung_Read,Read_and_Execute,Allow
+TaiLieuChung,NTFS,DL_TaiLieuChung_Modify,Modify,Allow

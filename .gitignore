@@ -1,0 +1,37 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# VMware virtual machine files (KHÔNG commit đĩa ảo hoặc snapshot lên GitHub)
+*.vmdk
+*.vmem
+*.vmss
+*.vmsd
+*.vmx
+*.vmxf
+*.nvram
+*.lck/
+*.log
+
+# ISO & heavy media binaries
+*.iso
+*.ova
+*.ovf
+*.mp4
+*.mkv
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*.docx
+~$*.pptx
+~$*.xlsx
