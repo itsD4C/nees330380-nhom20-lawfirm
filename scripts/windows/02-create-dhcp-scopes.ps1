@@ -18,7 +18,7 @@ $Scopes = @(
         StartRange = "172.23.8.2"
         EndRange   = "172.23.8.62"
         Mask       = "255.255.255.192"
-        ExclStart  = "172.23.8.1"
+        ExclStart  = "172.23.8.2"
         ExclEnd    = "172.23.8.19"
         Router     = "172.23.8.1"
     },
@@ -28,7 +28,7 @@ $Scopes = @(
         StartRange = "172.23.8.66"
         EndRange   = "172.23.8.94"
         Mask       = "255.255.255.224"
-        ExclStart  = "172.23.8.65"
+        ExclStart  = "172.23.8.66"
         ExclEnd    = "172.23.8.69"
         Router     = "172.23.8.65"
     },
@@ -38,7 +38,7 @@ $Scopes = @(
         StartRange = "172.23.8.98"
         EndRange   = "172.23.8.110"
         Mask       = "255.255.255.240"
-        ExclStart  = "172.23.8.97"
+        ExclStart  = "172.23.8.98"
         ExclEnd    = "172.23.8.99"
         Router     = "172.23.8.97"
     },
@@ -48,7 +48,7 @@ $Scopes = @(
         StartRange = "172.23.8.114"
         EndRange   = "172.23.8.126"
         Mask       = "255.255.255.240"
-        ExclStart  = "172.23.8.113"
+        ExclStart  = "172.23.8.114"
         ExclEnd    = "172.23.8.122"
         Router     = "172.23.8.113"
     },
@@ -58,7 +58,7 @@ $Scopes = @(
         StartRange = "172.23.8.130"
         EndRange   = "172.23.8.142"
         Mask       = "255.255.255.240"
-        ExclStart  = "172.23.8.129"
+        ExclStart  = "172.23.8.130"
         ExclEnd    = "172.23.8.135"
         Router     = "172.23.8.129"
     },
@@ -68,7 +68,7 @@ $Scopes = @(
         StartRange = "172.23.8.146"
         EndRange   = "172.23.8.150"
         Mask       = "255.255.255.248"
-        ExclStart  = "172.23.8.145"
+        ExclStart  = "172.23.8.146"
         ExclEnd    = "172.23.8.146"
         Router     = "172.23.8.145"
     }

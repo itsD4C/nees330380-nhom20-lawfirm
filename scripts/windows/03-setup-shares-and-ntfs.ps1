@@ -22,7 +22,7 @@ function Set-HardenedNtfsFolder {
 
     # Tao SMB Share an ($) voi quyen Share = Authenticated Users (Full) de NTFS kiem soat chi tiet
     if (-not (Get-SmbShare -Name $ShareName -ErrorAction SilentlyContinue)) {
-        New-SmbShare -Name $ShareName -Path $Path -FullAccess "NHOM20\Authenticated Users" | Out-Null
+        New-SmbShare -Name $ShareName -Path $Path -FullAccess "Authenticated Users" | Out-Null
     }
 
     $acl = Get-Acl -Path $Path

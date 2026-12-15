@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.0">
+  <diagram id="vmware-lab-n20" name="So Do Lab VMware VMnet2 - Nhom 20">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="SO DO TRIEN KHAI LAB VMWARE KHEP KIN — DE TAI 20 (NHOM 20)&lt;br&gt;VMnet2 Host-Only (Local DHCP: OFF) | Subnet dai dien: 172.23.8.0/26 | Domain: nhom20.local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F4C81;fontColor=#FFFFFF;fontStyle=1;fontSize=16;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="1440" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sw" value="&lt;b&gt;VMWARE VIRTUAL SWITCH — VMnet2 (Host-Only | Local DHCP: DISABLED)&lt;/b&gt;&lt;br&gt;172.23.8.0/26 (255.255.255.192) | GW quy hoach: 172.23.8.1 | Exclusion: .1-.19 | DHCP Pool: .20-.62" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="120" y="110" width="1320" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="dc" value="&lt;b&gt;N20-DC01 (Windows Server 2025)&lt;/b&gt;&lt;br&gt;IP: 172.23.8.10/26 | DNS: 127.0.0.1&lt;br&gt;FQDN: N20-DC01.nhom20.local&lt;hr&gt;- AD DS (nhom20.local) + 6 OU + AGDLP&lt;br&gt;- DNS (A, CNAME, PTR, SRV)&lt;br&gt;- DHCP (Authorized, 6 Scopes VLSM)&lt;br&gt;- DFS: \\nhom20.local\HoSo (3 targets)&lt;br&gt;- NTFS: Disable Inheritance, go Users &amp; CREATOR OWNER&lt;br&gt;- 3 GPO: RDP-IT (DC), Map-DFS (H:), Screen-Lock (60s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;align=left;spacingLeft=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="440" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="lnx" value="&lt;b&gt;N20-LNX01 (Ubuntu LTS)&lt;/b&gt;&lt;br&gt;IP: 172.23.8.11/26 | DNS: 172.23.8.10&lt;br&gt;FQDN: web.nhom20.local / www.nhom20.local&lt;hr&gt;- ens33: VMnet2 (Host-Only), ens37 NAT: OFF&lt;br&gt;- Apache2 HTTPS (TCP 443, a2enmod ssl, default-ssl)&lt;br&gt;- Trang chu Van phong Luat su Cong Ly N20&lt;br&gt;- OpenSSH Server (TCP 22) + Banner /etc/issue.net&lt;br&gt;- UFW mo 22, 80, 443" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2;align=left;spacingLeft=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="440" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="cli" value="&lt;b&gt;N20-CLI01 (Windows 10 Pro)&lt;/b&gt;&lt;br&gt;IP: 172.23.8.20/26 (DHCP tu .10)&lt;br&gt;FQDN: N20-CLI01.nhom20.local (OU Workstations)&lt;hr&gt;- Joined Domain nhom20.local&lt;br&gt;- Map o dia DFS H: &amp; khoa man hinh 60s&lt;br&gt;- Test 4 user: luatsu01 (Modify), troly01 (R+W no Del),&lt;br&gt;  hanhchinh01 &amp; it01 (Access Denied)&lt;br&gt;- Test RDP: it01 OK, luatsu01 Denied&lt;br&gt;- Edge HTTPS &amp; CMD ssh bang@web.nhom20.local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;align=left;spacingLeft=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="250" width="440" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#1D4ED8;" edge="1" parent="1" source="sw" target="dc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#EA580C;" edge="1" parent="1" source="sw" target="lnx"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#16A34A;" edge="1" parent="1" source="sw" target="cli"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
