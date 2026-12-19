@@ -92,10 +92,10 @@ nees330380-nhom20-lawfirm/
 | STT | Họ và tên | MSSV | Hạng mục phụ trách chính | Kiến thức phải học chéo |
 |---:|---|---|---|---|
 | 1 | **Đặng Thành Được** | `25162024` | Thiết kế mạng, Quy hoạch IPv4 (VLSM) & IPv6 + Hạ tầng VMware (`VMnet2`, 3 VM, Snapshot) | Dịch vụ AD/DNS/DHCP, NTFS/DFS, 3 GPO, Linux & CLO4 |
-| 2 | **Trần Gia Hân** | `25162031` | Dịch vụ nền tảng Windows Server (`N20-DC01`): AD DS (AGDLP), DNS & 6 DHCP Scopes | Quy hoạch VLSM, DFS/NTFS, 3 GPO & thao tác Client |
-| 3 | **Trịnh Vạn Hào** | `25162027` | Phân quyền Share/NTFS chuyên sâu & DFS Namespace (`\\nhom20.local\HoSo`) | AGDLP, 3 GPO, DHCP/DNS & công cụ Python CLO4 |
+| 2 | **Trịnh Vạn Hào** | `25162027` | Dịch vụ nền tảng Windows Server (`N20-DC01`): AD DS (AGDLP), DNS & 6 DHCP Scopes | Quy hoạch VLSM, DFS/NTFS, 3 GPO & thao tác Client |
+| 3 | **Trần Gia Hân** | `25162031` | Phân quyền Share/NTFS chuyên sâu & DFS Namespace (`\\nhom20.local\HoSo`) | AGDLP, 3 GPO, DHCP/DNS & công cụ Python CLO4 |
 | 4 | **Hồ Thiên Long** | `25162074` | 3 Group Policy Objects (GPO) & Quản trị Client Join Domain (`N20-CLI01`) | AD/DNS/DHCP, Share/NTFS, Linux HTTPS/SSH |
-| 5 | **Tống Tuất Đạt** | `25162020` | Máy chủ Ubuntu (`N20-LNX01`: Apache HTTPS + OpenSSH) & Công cụ lập trình CLO4 | VLSM, AD DS, DFS/NTFS & 3 GPO trên Windows Server |
+| 5 | **Tống Tuấn Đạt** | `25162020` | Máy chủ Ubuntu (`N20-LNX01`: Apache HTTPS + OpenSSH) & Công cụ lập trình CLO4 | VLSM, AD DS, DFS/NTFS & 3 GPO trên Windows Server |
 
 ---
 
