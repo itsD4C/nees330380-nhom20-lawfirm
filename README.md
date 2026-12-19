@@ -89,13 +89,13 @@ nees330380-nhom20-lawfirm/
 
 > **Lưu ý quy định bảo vệ:** Mỗi thành viên phụ trách chính ít nhất 1 hạng mục nhưng **phải nắm và thao tác được cả phần của người khác** vì giảng viên chấm điểm hỏi đáp cá nhân (4 câu/người, có câu thao tác trực tiếp).
 
-| STT | Thành viên `[Họ tên - MSSV]` | Vai trò | Hạng mục phụ trách chính | Kiến thức phải học chéo |
+| STT | Họ và tên | MSSV | Hạng mục phụ trách chính | Kiến thức phải học chéo |
 |---:|---|---|---|---|
-| 1 | `[Thành viên 1 - MSSV]` *(Tech Lead 1)* | Kiến trúc, Windows Server Core & CLO4 | Dựng `N20-DC01` (AD DS, DNS, DHCP, DFS, Share/NTFS, 3 GPO), phát triển công cụ Python CLO4 & quản lý GitHub | Cấu hình Apache HTTPS / OpenSSH trên Ubuntu, bảng VLSM/IPv6 |
-| 2 | `[Thành viên 2 - MSSV]` *(Tech Lead 2)* | Linux Server & Client Integration | Dựng `N20-LNX01` (Apache HTTPS, OpenSSH, banner `N20`), dựng `N20-CLI01` (Join domain), đối chiếu dữ liệu CSV CLO4 & unit test | Cấu trúc OU/AGDLP, tắt kế thừa NTFS & vị trí link GPO RDP |
-| 3 | `[Thành viên 3 - MSSV]` | Quy hoạch IP, Sơ đồ & Báo cáo Ch.1–2 | Kiểm tra chéo bảng VLSM/IPv6, vẽ sơ đồ mạng bằng `draw.io` (ghi đủ IP), viết phần phân tích tổ chức & quy hoạch IP | Giải thích luồng DHCP DORA, DNS A/CNAME/PTR, chạy kiểm thử cơ bản |
-| 4 | `[Thành viên 4 - MSSV]` | Kiểm thử (QA) & Minh chứng cấu hình | Chạy toàn bộ test case (`TC-01`..`TC-14`), chụp ảnh cấu hình Windows Server & kết quả kiểm thử (Mong đợi vs Thực tế) | Giải thích nguyên lý quyền hiệu lực Share/NTFS & chạy lại tool Python CLO4 |
-| 5 | `[Thành viên 5 - MSSV]` | Biên tập Báo cáo, Slide & Video Demo | Hoàn thiện báo cáo Word 20–35 trang (định dạng, phân công, khai báo AI, TLTK), thiết kế Slide 10p & quay Video demo 5–8p | Thao tác `ipconfig`, `nslookup`, `gpresult /r`, truy cập DFS/HTTPS/SSH trên client |
+| 1 | **Đặng Thành Được** | `25162024` | Thiết kế mạng, Quy hoạch IPv4 (VLSM) & IPv6 + Hạ tầng VMware (`VMnet2`, 3 VM, Snapshot) | Dịch vụ AD/DNS/DHCP, NTFS/DFS, 3 GPO, Linux & CLO4 |
+| 2 | **Trần Gia Hân** | `25162031` | Dịch vụ nền tảng Windows Server (`N20-DC01`): AD DS (AGDLP), DNS & 6 DHCP Scopes | Quy hoạch VLSM, DFS/NTFS, 3 GPO & thao tác Client |
+| 3 | **Trịnh Vạn Hào** | `25162027` | Phân quyền Share/NTFS chuyên sâu & DFS Namespace (`\\nhom20.local\HoSo`) | AGDLP, 3 GPO, DHCP/DNS & công cụ Python CLO4 |
+| 4 | **Hồ Thiên Long** | `25162074` | 3 Group Policy Objects (GPO) & Quản trị Client Join Domain (`N20-CLI01`) | AD/DNS/DHCP, Share/NTFS, Linux HTTPS/SSH |
+| 5 | **Tống Tuất Đạt** | `25162020` | Máy chủ Ubuntu (`N20-LNX01`: Apache HTTPS + OpenSSH) & Công cụ lập trình CLO4 | VLSM, AD DS, DFS/NTFS & 3 GPO trên Windows Server |
 
 ---
 
