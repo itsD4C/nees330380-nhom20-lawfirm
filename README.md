@@ -46,21 +46,16 @@ nees330380-nhom20-lawfirm/
 ├── README.md                              # Tài liệu tổng quan & phân công nhóm
 ├── .gitignore                             # Loại trừ file tạm, .venv và đĩa ảo VMware lớn
 ├── docs/
+│   ├── BaoCao_NEES330380_Nhom20_DeTai20.docx # Báo cáo chính thức (33 trang, ảnh full-HD)
 │   ├── ip-plan/
 │   │   └── vlsm-ipv6-plan.md              # Bảng quy hoạch IPv4 (VLSM +20%) & IPv6 (/64)
 │   ├── topology/
-│   │   └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý & hướng dẫn vẽ draw.io
-│   ├── test-plan/
-│   │   └── test-cases.md                  # Kịch bản kiểm thử (Expected vs Actual) & danh mục ảnh chụp
-│   ├── runbook/
-│   │   ├── 01-vmware-network-base.md      # Bước 1: Tạo VMnet2 & cài đặt nền 3 máy ảo
-│   │   ├── 02-windows-server-ad-dns-dhcp.md # Bước 2: AD DS, OU/User/Group (AGDLP), DNS, DHCP
-│   │   ├── 03-dfs-ntfs-gpo.md             # Bước 3: DFS Namespace, Share/NTFS, 3 GPO (có RDP IT)
-│   │   ├── 04-ubuntu-https-ssh.md         # Bước 4: Apache HTTPS (self-signed) & OpenSSH + Banner
-│   │   └── 05-client-join-and-verify.md   # Bước 5: Join domain & chạy full test kiểm chứng
+│   │   ├── 01_logical_topology_6subnets.{drawio,png}
+│   │   ├── 02_vmware_lab_topology.{drawio,png}
+│   │   └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý
 │   └── report-notes/
-│       ├── report-outline-and-ai-declaration.md # Đề cương báo cáo 20-35 trang & mục khai báo AI
-│       └── defense-qa-cheatsheet.md       # Bộ câu hỏi ôn vấn đáp chéo & thao tác trực tiếp cho 5 SV
+│       ├── report-outline-and-ai-declaration.md # Đề cương báo cáo & mục khai báo AI
+│       └── defense-qa-cheatsheet.md       # Bộ câu hỏi ôn vấn đáp chéo cho 5 SV
 ├── scripts/
 │   ├── windows/
 │   │   ├── 01-create-ad-structure.ps1     # Script tạo OU, Global/Domain Local Groups & Users mẫu
