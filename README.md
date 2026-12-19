@@ -28,12 +28,10 @@ nees330380-nhom20-lawfirm/
 │   ├── BaoCao_NEES330380_Nhom20_DeTai20.pdf  # Báo cáo chính thức (PDF)
 │   ├── ip-plan/
 │   │   └── vlsm-ipv6-plan.md              # Bảng quy hoạch IPv4 (VLSM +20%) & IPv6 (/64)
-│   ├── topology/
-│   │   ├── 01_logical_topology_6subnets.{drawio,png}
-│   │   ├── 02_vmware_lab_topology.{drawio,png}
-│   │   └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý
-│   └── report-notes/
-│       └── defense-qa-cheatsheet.md       # Bộ câu hỏi ôn vấn đáp chéo cho 5 SV
+│   └── topology/
+│       ├── 01_logical_topology_6subnets.{drawio,png}
+│       ├── 02_vmware_lab_topology.{drawio,png}
+│       └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý
 ├── scripts/
 │   ├── windows/
 │   │   ├── 01-create-ad-structure.ps1     # Script tạo OU, Global/Domain Local Groups & Users mẫu
