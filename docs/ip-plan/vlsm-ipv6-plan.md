@@ -1,6 +1,6 @@
 # Quy hoạch Địa chỉ IPv4 (VLSM) & IPv6 — Đề tài 20 (Nhóm 20)
 
-> **Tổ chức:** Văn phòng Luật sư Công Lý — Nhóm 20  
+> **Tổ chức:** Văn phòng Luật sư — Nhóm 20  
 > **Khối IPv4 được cấp:** `172.23.8.0/24` (256 địa chỉ: `.0` – `.255`)  
 > **Khối IPv6 được cấp:** `2001:db8:20::/48` (Dạng đầy đủ: `2001:0db8:0020:0000:0000:0000:0000:0000/48`)
 

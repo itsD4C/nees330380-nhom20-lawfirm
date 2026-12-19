@@ -1,6 +1,6 @@
 # Đồ án Mạng máy tính căn bản (NEES330380) — Nhóm 20
 
-> **Tổ chức giả định:** Văn phòng Luật sư Công Lý — Nhóm 20  
+> **Tổ chức giả định:** Văn phòng Luật sư — Nhóm 20  
 > **Đề tài #20 (Nhánh VMware):** Thiết kế, cấu hình và triển khai hệ thống mạng nội bộ doanh nghiệp theo mô hình Domain Controller (AD DS), DFS Namespace, Phân quyền Share/NTFS, Group Policy (3 GPO), DHCP/DNS, Web HTTPS & SSH trên Ubuntu, cùng công cụ Python tính quyền hiệu lực (CLO4).  
 > **Giảng viên hướng dẫn:** ThS. Đỗ Minh Hậu — Trường ĐH Công nghệ Kỹ thuật TP.HCM (HCM-UTE)
 

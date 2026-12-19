@@ -13,13 +13,13 @@ echo "[1/4] Bat module SSL va site HTTPS mac dinh cua Apache..."
 a2enmod ssl
 a2ensite default-ssl
 
-echo "[2/4] Tao trang chu Web noi bo Van phong Luat su Cong Ly - Nhom 20..."
+echo "[2/4] Tao trang chu Web noi bo Van phong Luat su - Nhom 20..."
 cat <<'EOF' > /var/www/html/index.html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Văn phòng Luật sư Công Lý - Nhóm 20</title>
+  <title>Văn phòng Luật sư - Nhóm 20</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f9; color: #1f2937; }
     .card { max-width: 720px; margin: auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
@@ -30,7 +30,7 @@ cat <<'EOF' > /var/www/html/index.html
 <body>
   <div class="card">
     <span class="badge">NEES330380 | NHÓM 20 | N20-LNX01</span>
-    <h1>Văn phòng Luật sư Công Lý</h1>
+    <h1>Văn phòng Luật sư</h1>
     <p>Cổng thông tin nội bộ chạy trên máy chủ <strong>Ubuntu Apache2 HTTPS</strong> (chứng chỉ tự ký SSL).</p>
     <ul>
       <li><strong>Tên miền:</strong> www.nhom20.local (CNAME trỏ về web.nhom20.local)</li>
@@ -45,7 +45,7 @@ EOF
 echo "[3/4] Cau hinh Banner SSH nhan dien Nhom 20..."
 cat <<'EOF' > /etc/issue.net
 ****************************************************************
-*    VAN PHONG LUAT SU CONG LY - NHOM 20 (N20-LNX01)           *
+*    VAN PHONG LUAT SU - NHOM 20 (N20-LNX01)           *
 *    He thong quan tri noi bo qua OpenSSH (172.23.8.11/26)     *
 ****************************************************************
 EOF

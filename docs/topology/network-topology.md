@@ -1,4 +1,4 @@
-# Sơ đồ Mạng — Văn phòng Luật sư Công Lý (Nhóm 20)
+# Sơ đồ Mạng — Văn phòng Luật sư (Nhóm 20)
 
 Thư mục này chứa 2 sơ đồ kiến trúc (gồm cả tệp nguồn `.drawio` và ảnh độ phân giải cao `.png`):
 

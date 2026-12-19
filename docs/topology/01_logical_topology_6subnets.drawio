@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="SO DO MANG LOGIC TONG THE — VAN PHONG LUAT SU CONG LY (NHOM 20)&lt;br&gt;VLSM: 172.23.8.0/24 (+20%) | IPv6: 2001:db8:20::/48" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F4C81;fontColor=#FFFFFF;fontStyle=1;fontSize=16;strokeColor=none;" vertex="1" parent="1">
+        <mxCell id="title" value="SO DO MANG LOGIC TONG THE — VAN PHONG LUAT SU (NHOM 20)&lt;br&gt;VLSM: 172.23.8.0/24 (+20%) | IPv6: 2001:db8:20::/48" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F4C81;fontColor=#FFFFFF;fontStyle=1;fontSize=16;strokeColor=none;" vertex="1" parent="1">
           <mxGeometry x="60" y="20" width="1440" height="60" as="geometry"/>
         </mxCell>
         <mxCell id="core" value="&lt;b&gt;CORE ROUTER / LAYER 3 SWITCH&lt;/b&gt;&lt;br&gt;Inter-VLAN Gateway: .1 | .65 | .97 | .113 | .129 | .145&lt;br&gt;DHCP Relay -&gt; N20-DC01 | Domain: nhom20.local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
