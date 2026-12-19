@@ -1,9 +1,11 @@
-# Thư mục lưu cấu hình Windows Server (N20-DC01)
+# Ảnh cấu hình Windows Server (`N20-DC01` — `172.23.8.10/26`)
 
-Theo yêu cầu đề bài nhánh VMware, nhóm lưu tại đây ảnh chụp sắc nét (hoặc file export XML/TXT nếu muốn đính kèm phụ lục) của:
-1. Active Directory Users and Computers (`dsa.msc`): cây OU `N20_VanPhongLuatSu`, danh sách User và Group (AGDLP).
-2. DFS Management (`dfsmgmt.msc`): Namespace `\\nhom20.local\HoSo` và các Folder Targets.
-3. Share & NTFS Permissions: Tab Security (đã Disable Inheritance, gỡ nhóm `Users`) và Tab Sharing trên thư mục `HoSoVuViec`.
-4. Group Policy Management (`gpmc.msc`): 3 GPO (`N20-GPO-RDP-IT` link ở OU `Domain Controllers`, `N20-GPO-Map-DFS`, `N20-GPO-Screen-Lock`).
-5. DHCP (`dhcpmgmt.msc`): 6 scopes theo bảng VLSM + Exclusion + Lease của `N20-CLI01`.
-6. DNS (`dnsmgmt.msc`): Forward Lookup Zone `nhom20.local` (A, CNAME) và Reverse Lookup Zone `8.23.172.in-addr.arpa` (PTR).
+Thư mục lưu 21 ảnh chụp đầy đủ cấu hình hạ tầng và dịch vụ trên `N20-DC01`:
+
+- `00a`–`00b`: Cấu hình `VMnet2` Host-Only (tắt Local DHCP) và Server Manager sau khi nâng cấp DC `nhom20.local`
+- `01a`–`01d`: Cây OU `N20_VanPhongLuatSu`, mô hình phân nhóm AGDLP (`G_*` → `DL_*`) và `Builtin\Remote Desktop Users`
+- `02a`–`02b`: DNS Forward Lookup Zone (`nhom20.local`) và Reverse Lookup Zone (`8.23.172.in-addr.arpa`)
+- `03a`, `03b1`–`03b3`: Đầy đủ 6 DHCP Scopes VLSM Active, Address Pool/Exclusion, Scope Options và Address Leases của `N20-CLI01`
+- `04a`–`04c`: Phân quyền Share & NTFS trên `HoSoVuViec` (đối chứng trước & sau khi tắt kế thừa, gỡ `Users` & `CREATOR OWNER`)
+- `05`: DFS Namespace `\\nhom20.local\HoSo` gom 3 Folder Targets
+- `06a`, `06b1`–`06b3`, `06c`: Cấu hình và vị trí link 3 GPO trong `gpmc.msc` + `gpresult /r` trên `N20-DC01`

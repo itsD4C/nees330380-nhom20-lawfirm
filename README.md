@@ -1,86 +1,70 @@
 # Đồ án Mạng máy tính căn bản (NEES330380) — Nhóm 20
 
 > **Tổ chức giả định:** Văn phòng Luật sư Công Lý — Nhóm 20  
-> **Đề tài #20 (Nhánh VMware):** Thiết kế, cấu hình và demo hệ thống mạng nội bộ doanh nghiệp theo mô hình Domain Controller (AD DS), DFS Namespace, Phân quyền Share/NTFS, Group Policy (3 GPO), DHCP/DNS, Web HTTPS & SSH trên Ubuntu, cùng công cụ Python tính quyền hiệu lực (CLO4).
+> **Đề tài #20 (Nhánh VMware):** Thiết kế, cấu hình và triển khai hệ thống mạng nội bộ doanh nghiệp theo mô hình Domain Controller (AD DS), DFS Namespace, Phân quyền Share/NTFS, Group Policy (3 GPO), DHCP/DNS, Web HTTPS & SSH trên Ubuntu, cùng công cụ Python tính quyền hiệu lực (CLO4).  
+> **Giảng viên hướng dẫn:** ThS. Đỗ Minh Hậu — Trường ĐH Công nghệ Kỹ thuật TP.HCM (HCM-UTE)
 
 ---
 
-## 1. Tổng quan kiến trúc hệ thống
+## 1. Tổng quan hệ thống
 
-Hệ thống chạy khép kín trên **3 máy ảo VMware** kết nối chung card mạng **Host-Only (`VMnet2`)**, tắt dịch vụ DHCP mặc định của VMware, sử dụng subnet **`172.23.8.0/26` (Luật sư)** làm subnet đại diện cho môi trường Lab.
+Hệ thống vận hành khép kín trên **3 máy ảo VMware** kết nối chung mạng **Host-Only (`VMnet2`)**, tắt dịch vụ Local DHCP của VMware, sử dụng subnet **`172.23.8.0/26` (Luật sư)** làm subnet đại diện cho môi trường Lab:
 
-### Quy hoạch tên định danh bắt buộc (Nhóm 20)
-- **Domain:** `nhom20.local` (NetBIOS: `NHOM20`)
-- **Domain Controller / File / DHCP / DNS:** `N20-DC01` (`172.23.8.10/26`)
-- **Linux Web & SSH Server:** `N20-LNX01` (`172.23.8.11/26`, FQDN: `web.nhom20.local`, CNAME: `www.nhom20.local`)
-- **Windows Client kiểm thử:** `N20-CLI01` (DHCP pool `172.23.8.20 – 172.23.8.60`)
-- **DFS Namespace:** `\\nhom20.local\HoSo`
+- **Domain Active Directory:** `nhom20.local` (NetBIOS: `NHOM20`)
+- **`N20-DC01` (Windows Server 2025):** `172.23.8.10/26` — AD DS, DNS (Forward/Reverse), DHCP (6 Scopes VLSM), DFS Namespace (`\\nhom20.local\HoSo`), Share/NTFS (AGDLP), 3 GPO (`N20-GPO-RDP-IT`, `N20-GPO-Map-DFS`, `N20-GPO-Screen-Lock`).
+- **`N20-LNX01` (Ubuntu LTS):** `172.23.8.11/26` — Apache2 HTTPS (self-signed SSL, `web.nhom20.local` / `www.nhom20.local`) & OpenSSH Server kèm banner nhận diện `N20`.
+- **`N20-CLI01` (Windows 10 Pro):** Nhận IP động từ DHCP (`172.23.8.20/26`) — Join Domain `nhom20.local`, kiểm thử toàn bộ 14 kịch bản (`TC-01` → `TC-14`).
 
 ---
 
-## 2. Cấu trúc thư mục dự án
+## 2. Cấu trúc kho lưu trữ sản phẩm nộp
 
 ```text
 nees330380-nhom20-lawfirm/
-├── README.md                              # Tài liệu tổng quan & phân công nhóm
-├── .gitignore                             # Loại trừ file tạm, .venv và đĩa ảo VMware lớn
+├── README.md
 ├── docs/
 │   ├── BaoCao_NEES330380_Nhom20_DeTai20.pdf  # Báo cáo chính thức (PDF)
 │   ├── ip-plan/
-│   │   └── vlsm-ipv6-plan.md              # Bảng quy hoạch IPv4 (VLSM +20%) & IPv6 (/64)
+│   │   └── vlsm-ipv6-plan.md                 # Bảng quy hoạch IPv4 (VLSM +20%) & IPv6 (/64)
 │   └── topology/
 │       ├── 01_logical_topology_6subnets.{drawio,png}
 │       ├── 02_vmware_lab_topology.{drawio,png}
-│       └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý
-├── scripts/
-│   ├── windows/
-│   │   ├── 01-create-ad-structure.ps1     # Script tạo OU, Global/Domain Local Groups & Users mẫu
-│   │   ├── 02-create-dhcp-scopes.ps1      # Script tạo đủ 6 DHCP scopes theo bảng VLSM + Exclusion
-│   │   ├── 03-setup-shares-and-ntfs.ps1   # Script tạo thư mục, tắt kế thừa, gỡ Users, gán NTFS/Share
-│   │   └── 04-verify-client.ps1           # Script thu thập kết quả kiểm thử trên client/DC
-│   └── linux/
-│       └── setup-https-ssh.sh             # Script mẫu cấu hình Apache HTTPS, OpenSSH & banner N20
+│       └── network-topology.md
 ├── configs/
-│   ├── linux/                             # Nơi lưu bản sao file cấu hình thực tế từ N20-LNX01
-│   └── windows-server/                    # Nơi lưu ảnh cấu hình AD/DFS/GPO/DHCP/DNS (hoặc export)
+│   ├── windows-server/                       # 21 ảnh cấu hình AD, AGDLP, DNS, 6 DHCP Scopes, DFS, NTFS, 3 GPO
+│   └── linux/                                # 5 file cấu hình thật (Netplan, Apache SSL, SSH, Banner) + 2 ảnh kiểm chứng
 ├── evidence/
-│   └── screenshots/                       # Nơi lưu ảnh chụp minh chứng theo mã TC-xx
-├── presentation/                          # Slide bảo vệ (10 phút) & kịch bản quay Video demo (5-8 phút)
-└── tool-effective-permissions/            # Công cụ lập trình CLO4 (Python + uv + pytest)
+│   └── screenshots/                          # 19 ảnh minh chứng kiểm thử thực tế (TC-01 → TC-14)
+├── scripts/
+│   ├── windows/                              # Script PowerShell hỗ trợ triển khai AD, DHCP, Share/NTFS & kiểm thử
+│   └── linux/                                # Script Bash cấu hình Apache HTTPS & OpenSSH
+└── tool-effective-permissions/               # Công cụ lập trình CLO4 (Python + uv + pytest)
     ├── pyproject.toml
     ├── README.md
-    ├── data/
+    ├── data/                                 # Dữ liệu CSV thật của Nhóm 20 (fixed & buggy đối chứng)
     ├── src/effective_perms/
-    └── tests/
+    └── tests/                                # 5/5 unit tests (pytest)
 ```
 
 ---
 
-## 3. Bảng phân công công việc nhóm (5 thành viên)
+## 3. Phân công thành viên Nhóm 20
 
-> **Lưu ý quy định bảo vệ:** Mỗi thành viên phụ trách chính ít nhất 1 hạng mục nhưng **phải nắm và thao tác được cả phần của người khác** vì giảng viên chấm điểm hỏi đáp cá nhân (4 câu/người, có câu thao tác trực tiếp).
-
-| STT | Họ và tên | MSSV | Hạng mục phụ trách chính | Kiến thức phải học chéo |
-|---:|---|---|---|---|
-| 1 | **Đặng Thành Được** | `25162024` | Thiết kế mạng, Quy hoạch IPv4 (VLSM) & IPv6 + Hạ tầng VMware (`VMnet2`, 3 VM, Snapshot) | Dịch vụ AD/DNS/DHCP, NTFS/DFS, 3 GPO, Linux & CLO4 |
-| 2 | **Trịnh Vạn Hào** | `25162027` | Dịch vụ nền tảng Windows Server (`N20-DC01`): AD DS (AGDLP), DNS & 6 DHCP Scopes | Quy hoạch VLSM, DFS/NTFS, 3 GPO & thao tác Client |
-| 3 | **Trần Gia Hân** | `25162031` | Phân quyền Share/NTFS chuyên sâu & DFS Namespace (`\\nhom20.local\HoSo`) | AGDLP, 3 GPO, DHCP/DNS & công cụ Python CLO4 |
-| 4 | **Hồ Thiên Long** | `25162074` | 3 Group Policy Objects (GPO) & Quản trị Client Join Domain (`N20-CLI01`) | AD/DNS/DHCP, Share/NTFS, Linux HTTPS/SSH |
-| 5 | **Tống Tuấn Đạt** | `25162020` | Máy chủ Ubuntu (`N20-LNX01`: Apache HTTPS + OpenSSH) & Công cụ lập trình CLO4 | VLSM, AD DS, DFS/NTFS & 3 GPO trên Windows Server |
+| STT | Họ và tên | MSSV | Hạng mục phụ trách chính |
+|---:|---|---|---|
+| 1 | **Đặng Thành Được** | `25162024` | Thiết kế mạng, Quy hoạch IPv4 (VLSM) & IPv6 + Hạ tầng VMware |
+| 2 | **Trịnh Vạn Hào** | `25162027` | Dịch vụ nền tảng Windows Server (`N20-DC01`): AD DS (AGDLP), DNS & 6 DHCP Scopes |
+| 3 | **Trần Gia Hân** | `25162031` | Phân quyền Share/NTFS chuyên sâu & DFS Namespace (`\\nhom20.local\HoSo`) |
+| 4 | **Hồ Thiên Long** | `25162074` | 3 Group Policy Objects (GPO) & Quản trị Client Join Domain (`N20-CLI01`) |
+| 5 | **Tống Tuấn Đạt** | `25162020` | Máy chủ Ubuntu (`N20-LNX01`: Apache HTTPS + OpenSSH) & Công cụ lập trình CLO4 |
 
 ---
 
-## 4. Lộ trình Sprint 4 ngày
+## 4. Chạy nhanh công cụ lập trình CLO4 (`effective-perms`)
 
-- **Ngày 1 — Hạ tầng & Thiết kế:** Chốt bảng IP + sơ đồ mạng; tạo `VMnet2` (tắt DHCP VMware); cài xong 3 VM nền (`N20-DC01`, `N20-LNX01` cài sẵn `apache2` + `openssh-server` trước khi chuyển Host-Only, `N20-CLI01`) → **Snapshot #1**.
-- **Ngày 2 — Dịch vụ & Công cụ CLO4:** Dựng AD DS, DNS, 6 DHCP scopes (**Snapshot #2**); dựng DFS, Share/NTFS (tắt kế thừa, gỡ `Users`), 3 GPO (**Snapshot #3**); cấu hình HTTPS + SSH trên Linux; Join Domain client; hoàn thiện & test công cụ CLO4 trên dữ liệu thật.
-- **Ngày 3 — Kiểm thử & Tài liệu:** Chạy đủ 14 test case trên `N20-CLI01`, thu thập ảnh cấu hình & file config Linux (**Snapshot #4**); viết hoàn chỉnh Báo cáo 20–35 trang & Slide.
-- **Ngày 4 — Video Demo & Diễn tập Vấn đáp:** Quay Video demo 5–8 phút; rà soát chéo 5 sản phẩm nộp; tổ chức diễn tập 60 phút hỏi đáp chéo + thao tác tay trực tiếp cho cả 5 thành viên.
-
----
-
-## 5. Tài liệu tham chiếu chuẩn của học phần
-
-- Tài liệu đề tài chính thức: `De tai BTL NEES330380.pdf` (HCM-UTE, ThS. Đỗ Minh Hậu)
-- Slide bài giảng: Chương 1 (Tổng quan), Chương 2 (Địa chỉ IP), Chương 4 (Dịch vụ mạng), Chương 5 (Các mô hình quản trị hệ thống mạng)
-- *Phân biệt công cụ/kiến thức mở rộng ngoài slide:* DFS Namespaces, HTTPS (self-signed SSL), OpenSSH (thuộc mục Tự học trong Chương 4–5); Git/GitHub, Python + `uv` + `pytest`, `draw.io` là công cụ hỗ trợ kỹ thuật & quản lý dự án.
+```powershell
+cd tool-effective-permissions
+uv sync
+uv run effective-perms --groups data/group_members.csv --perms data/folder_permissions_fixed.csv --compare-perms data/folder_permissions_buggy.csv --folder HoSoVuViec
+uv run pytest -v
+```
