@@ -9,27 +9,6 @@
 
 Hệ thống chạy khép kín trên **3 máy ảo VMware** kết nối chung card mạng **Host-Only (`VMnet2`)**, tắt dịch vụ DHCP mặc định của VMware, sử dụng subnet **`172.23.8.0/26` (Luật sư)** làm subnet đại diện cho môi trường Lab.
 
-```text
-+-------------------------------------------------------------------+
-|               VMnet2 (Host-Only: 172.23.8.0/26)                   |
-|               Gateway quy hoạch: 172.23.8.1 (Lab nội bộ)          |
-+----------------+-----------------------+--------------------------+
-                 |                       |
-   +-------------+-----------+ +---------+---------------+  +-------+-------------------+
-   |        N20-DC01         | |        N20-LNX01        |  |         N20-CLI01         |
-   |  Windows Server (DC)    | |   Ubuntu Server LTS     |  |    Windows 10/11 Pro      |
-   |  IP: 172.23.8.10/26     | |   IP: 172.23.8.11/26    |  |   IP: DHCP (.20 - .60)    |
-   +-------------------------+ +-------------------------+  +---------------------------+
-   | - AD DS: nhom20.local   | | - Apache2 + HTTPS       |  | - Join Domain nhom20.local|
-   | - DNS Server (A/PTR/CNAME)|   (a2enmod ssl /        |  | - Kiểm thử DHCP, DNS      |
-   | - DHCP (6 scopes VLSM)  | |    default-ssl)         |  | - Map ổ DFS (H:)          |
-   | - DFS: \\nhom20.local\HoSo| - OpenSSH Server (22)   |  | - Test Share/NTFS & 3 GPO |
-   | - Share & NTFS (AGDLP)  | | - Banner nhận diện N20  |  | - SSH client & HTTPS web  |
-   | - 3 GPO (RDP IT, DFS,   | +-------------------------+  +---------------------------+
-   |   Screen Lock)          |
-   +-------------------------+
-```
-
 ### Quy hoạch tên định danh bắt buộc (Nhóm 20)
 - **Domain:** `nhom20.local` (NetBIOS: `NHOM20`)
 - **Domain Controller / File / DHCP / DNS:** `N20-DC01` (`172.23.8.10/26`)
@@ -46,7 +25,7 @@ nees330380-nhom20-lawfirm/
 ├── README.md                              # Tài liệu tổng quan & phân công nhóm
 ├── .gitignore                             # Loại trừ file tạm, .venv và đĩa ảo VMware lớn
 ├── docs/
-│   ├── BaoCao_NEES330380_Nhom20_DeTai20.docx # Báo cáo chính thức (33 trang, ảnh full-HD)
+│   ├── BaoCao_NEES330380_Nhom20_DeTai20.pdf  # Báo cáo chính thức (PDF)
 │   ├── ip-plan/
 │   │   └── vlsm-ipv6-plan.md              # Bảng quy hoạch IPv4 (VLSM +20%) & IPv6 (/64)
 │   ├── topology/
@@ -54,7 +33,6 @@ nees330380-nhom20-lawfirm/
 │   │   ├── 02_vmware_lab_topology.{drawio,png}
 │   │   └── network-topology.md            # Đặc tả sơ đồ mạng logic/vật lý
 │   └── report-notes/
-│       ├── report-outline-and-ai-declaration.md # Đề cương báo cáo & mục khai báo AI
 │       └── defense-qa-cheatsheet.md       # Bộ câu hỏi ôn vấn đáp chéo cho 5 SV
 ├── scripts/
 │   ├── windows/
